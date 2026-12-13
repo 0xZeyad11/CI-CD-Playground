@@ -13,7 +13,7 @@ export interface Quote {
 /** Calculates a quote. Monetary values are represented as whole cents. */
 export function calculateQuote(input: QuoteInput): Quote {
   const { unitPrice, quantity, discountPercent = 0 } = input;
-
+  console.log("this is just a test for triggering the ci pipeline");
   if (!Number.isInteger(unitPrice) || unitPrice < 0) {
     throw new RangeError("unitPrice must be a non-negative integer (cents)");
   }
@@ -22,7 +22,11 @@ export function calculateQuote(input: QuoteInput): Quote {
     throw new RangeError("quantity must be a positive integer");
   }
 
-  if (!Number.isFinite(discountPercent) || discountPercent < 0 || discountPercent > 100) {
+  if (
+    !Number.isFinite(discountPercent) ||
+    discountPercent < 0 ||
+    discountPercent > 100
+  ) {
     throw new RangeError("discountPercent must be between 0 and 100");
   }
 
@@ -32,6 +36,6 @@ export function calculateQuote(input: QuoteInput): Quote {
   return {
     subtotal,
     discount,
-    total: subtotal - discount
+    total: subtotal - discount,
   };
 }
